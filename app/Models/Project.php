@@ -17,7 +17,7 @@ class Project extends Model
     use HasFactory;
 
     /** @var list<string> */
-    protected $appends = ['image_url'];
+    protected $appends = ['image_url', 'image_caption'];
 
     protected static function booted(): void
     {
@@ -30,6 +30,15 @@ class Project extends Model
     protected function casts(): array
     {
         return ['technologies' => 'array', 'is_published' => 'boolean', 'is_featured' => 'boolean'];
+    }
+
+    public function getImageCaptionAttribute(): ?string
+    {
+        return match ($this->image_path) {
+            'screenshots/stream.png' => 'STREAM Tech landing page with a preview of camera-guided exercises.',
+            'screenshots/disaster-connect.png' => 'Disaster Connect sign-in screen with a choice of user portals.',
+            default => null,
+        };
     }
 
     public function getImageUrlAttribute(): ?string

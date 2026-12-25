@@ -8,6 +8,7 @@ export interface Project {
     project_url: string | null;
     github_url: string | null;
     image_url: string | null;
+    image_caption?: string | null;
     is_published: boolean;
     is_featured: boolean;
     updated_at: string;

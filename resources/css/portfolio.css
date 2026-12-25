@@ -446,3 +446,10 @@ footer a:hover {
 .bg-muted .text-muted-foreground {
     color: color-mix(in srgb, var(--sub) 85%, var(--ink));
 }
+.project-cover img.bundled {
+    object-fit: contain;
+    background: #eff6fb;
+}
+.work-item:hover .project-cover img.bundled {
+    transform: none;
+}

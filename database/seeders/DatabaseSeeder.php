@@ -20,7 +20,11 @@ class DatabaseSeeder extends Seeder
             Project::firstOrCreate(['slug' => $slug], [
                 ...compact('title', 'category', 'description', 'technologies'),
                 'is_featured' => in_array($slug, ['stream', 'disaster-connect'], true),
-                'image_path' => $slug === 'personal-portfolio' ? 'original' : null,
+                'image_path' => match ($slug) {
+                    'personal-portfolio' => 'original',
+                    'stream', 'disaster-connect' => 'screenshots/'.$slug.'.png',
+                    default => null,
+                },
             ]);
         }
     }

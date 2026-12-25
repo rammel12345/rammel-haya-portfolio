@@ -27,8 +27,12 @@ class PortfolioController extends Controller
 
     public function image(Project $project): StreamedResponse
     {
-        abort_unless(Gate::allows('view', $project) && $project->image_path && str_starts_with($project->image_path, 'projects/'), 404);
-        $disk = Storage::disk('local');
+        abort_unless(Gate::allows('view', $project) && $project->image_path, 404);
+        $bundled = in_array($project->image_path, ['screenshots/stream.png', 'screenshots/disaster-connect.png'], true);
+        abort_unless($bundled || str_starts_with($project->image_path, 'projects/'), 404);
+        $disk = $bundled
+            ? Storage::build(['driver' => 'local', 'root' => resource_path()])
+            : Storage::disk('local');
         abort_unless($disk->exists($project->image_path), 404);
 
         return $disk->response($project->image_path, null, [

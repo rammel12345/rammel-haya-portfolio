@@ -14,7 +14,8 @@ defineProps<{ project: Project }>();
         <img
             v-if="project.image_url"
             :src="project.image_url"
-            :alt="project.title + ' preview'"
+            :alt="project.image_caption || project.title + ' preview'"
+            :class="{ bundled: project.image_caption }"
             loading="lazy"
         />
         <template v-else>

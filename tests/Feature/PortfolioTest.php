@@ -12,6 +12,17 @@ class PortfolioTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_bundled_screenshots_follow_publication_status(): void
+    {
+        $this->seed();
+        foreach (['stream', 'disaster-connect'] as $slug) {
+            $project = Project::where('slug', $slug)->sole();
+            $this->get($project->image_url)->assertOk()->assertHeader('Content-Type', 'image/png');
+            $project->update(['is_published' => false]);
+            $this->get($project->image_url)->assertNotFound();
+        }
+    }
+
     public function test_latest_saved_published_records_and_details_are_public(): void
     {
         $older = Project::factory()->create();

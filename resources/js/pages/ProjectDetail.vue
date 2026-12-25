@@ -33,7 +33,28 @@ defineProps<{ project: Project }>();
                 >{{ tech }}</span
             >
         </div>
-        <ProjectCover :project="project" />
+        <figure v-if="project.image_caption && project.image_url">
+            <a
+                class="block"
+                :href="project.image_url"
+                target="_blank"
+                rel="noopener"
+                ><ProjectCover :project="project"
+            /></a>
+            <figcaption
+                class="mt-3 flex flex-wrap justify-between gap-2 text-sm"
+            >
+                <span>{{ project.image_caption }}</span
+                ><a
+                    :href="project.image_url"
+                    target="_blank"
+                    rel="noopener"
+                    class="underline"
+                    >View full size</a
+                >
+            </figcaption>
+        </figure>
+        <ProjectCover v-else :project="project" />
         <div class="mt-8 flex flex-wrap gap-3">
             <a
                 v-if="safeLink(project.project_url)"
