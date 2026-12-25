@@ -1,5 +1,7 @@
 # Rammel Haya · Personal Developer Portfolio & Admin Dashboard
 
+Portfolio owner · [Rammel Haya (@rammel12345)](https://github.com/rammel12345)
+
 **IT 110 · Web Systems and Technologies · Caraga State University · Version 1.0**
 
 A public developer portfolio and a private, single-owner workspace in one Laravel application. Projects are read from SQLite on every portfolio request. The owner can search, filter, create, edit, publish, unpublish and delete projects through the starter sidebar. Contact submissions go to a private inbox.
