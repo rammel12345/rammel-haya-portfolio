@@ -3,3 +3,4 @@
 - Verified PHP 8.3.26 with both SQLite extensions, Composer 2.11.4 locally, Node 25.1.0, npm 11.6.2, Git 2.51 and Edge. No standalone Laravel installer or sqlite3 CLI required.
 - Selected official laravel/vue-starter-kit dev-main 3ee5f4b via Composer. Next implement schema, access, public pages, management and checkpoint before adding creation. Hosting, repository sharing and a personal recording need the owner.
 - v0.2 Migrations and five seeds applied. Fortify registration excluded by the official installer. Owner command, hashed login, registration denial and non-owner access passed 2 tests with 17 assertions. Next build public and project list.
+- v0.3 Public index and detail pages query published projects by save time. Reused original portrait and portfolio screenshot. AI scope is limited to supplied descriptions. Academic systems remain concepts.

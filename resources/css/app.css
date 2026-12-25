@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
+@import '@fontsource-variable/inter/index.css';
+@import './portfolio.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -9,7 +11,7 @@
 
 @theme inline {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Inter Variable', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
@@ -141,3 +143,4 @@
         @apply bg-background text-foreground;
     }
 }
+:root,.dark {--background:var(--paper);--foreground:var(--ink);--muted:var(--wash);--muted-foreground:var(--sub);--border:var(--line)}

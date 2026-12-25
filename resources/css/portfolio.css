@@ -1,0 +1,82 @@
+:root {--paper:#fff; --ink:#18181b; --wash:#f4f4f5; --line:#e4e4e7; --sub:#71717a}
+.dark {--paper:#0a0a0a; --ink:#fafafa; --wash:#171717; --line:#262626; --sub:#a3a3a3; color-scheme:dark}
+html {scroll-behavior:smooth;scroll-padding-top:84px}
+:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+button:not(:disabled),[role=button]{cursor:pointer}
+.folio-wrap {width:min(1140px,87%); margin-inline:auto; color:var(--ink)}
+.masthead {position:sticky; z-index:15; top:0; background:var(--paper);border-bottom:1px solid var(--line)}
+.mast-inner,.section-head,.experience-row,.view-mode,.cta,.eyebrow {display:flex;align-items:center}
+.mast-inner,.section-head {justify-content:space-between}
+.mast-inner {height:80px}
+.wordmark {font-size:30px;font-weight:840;letter-spacing:-.095em;line-height:1}
+.wordmark span,.hero h1 span {color:var(--sub)}
+.masthead nav {display:flex;gap:36px;margin-left:8%;font-size:14px;font-weight:500}
+.masthead nav a,footer a {text-underline-offset:6px}
+.masthead nav a:hover,footer a:hover {text-decoration:underline}
+.cta {display:inline-flex;justify-content:center;gap:14px; min-height:48px;background:var(--ink);color:var(--paper);font-weight:550;letter-spacing:-.015em;font-size:14px;padding:0 22px;border:1px solid var(--ink);border-radius:100px;transition:transform .2s, opacity .2s}
+.cta:hover {transform:translateY(-2px);opacity:.85}
+.cta.small {min-height:40px;padding-inline:18px;gap:10px;font-size:13px}
+.cta.outline-btn {background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 20%,var(--paper));gap:10px}
+.hero {display:grid;grid-template-columns:minmax(0,1fr) 32%;align-items:center;gap:6%;padding-block:clamp(64px,6vw,94px)}
+.eyebrow,.cover-tag,.folio-section h2 sup {font:500 12px/1.5 'Cascadia Mono',Consolas,monospace;text-transform:uppercase;letter-spacing:.1em}
+.eyebrow {gap:14px}
+.dash {width:36px;height:1.5px;background:currentColor}
+.hero h1 {font-size:clamp(60px,7.1vw,96px);line-height:1.08;letter-spacing:-.077em;font-weight:630;margin:20px 0}
+.hero-text {max-width:530px;font-size:clamp(17px,1.48vw,21px);line-height:1.56;letter-spacing:-.025em;margin-bottom:34px;color:color-mix(in srgb,var(--ink) 70%,var(--paper))}
+.portrait {isolation:isolate;position:relative;aspect-ratio:1;overflow:hidden;border-radius:22px;background:#e8e8e8}
+.portrait img {width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:multiply}
+.folio-section {padding:54px 0 76px;border-top:1px solid var(--line)}
+.folio-section h2 {font-size:clamp(34px,3.5vw,48px);font-weight:580;letter-spacing:-.062em;line-height:1.14}
+.folio-section h2 sup {font-size:14px;letter-spacing:0;top:-1.65em;margin-left:10px;color:var(--sub)}
+.section-head {margin-bottom:34px}
+.view-mode {padding:3px;gap:2px;border:1px solid var(--line);border-radius:12px}
+.view-mode button {display:grid;place-items:center;width:35px;height:33px;border-radius:8px;color:var(--sub)}
+.view-mode button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.work-grid,.about-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}
+.work-item,.folio-section h3,.tag,.project-cover {overflow-wrap:anywhere}
+.project-cover {position:relative;display:grid;place-items:center;overflow:hidden;background:#171717;color:#fafafa;border-radius:16px;aspect-ratio:16/9}
+.project-cover.cover-light {background:#ececec;color:#292929}
+.project-cover svg,.project-cover img {width:100%;height:100%;object-fit:cover;position:absolute;transition:transform .55s}
+.work-item:hover .project-cover :is(img,svg){transform:scale(1.04)}
+.cover-tag {position:absolute;bottom:14px;left:16px;font-size:10px;border-radius:5px;background:var(--ink);color:var(--paper);padding:4px 8px}
+.work-grid .project-cover {margin-bottom:20px}
+.folio-section h3 {font-size:clamp(19px,1.7vw,24px);line-height:1.22;font-weight:575;letter-spacing:-.042em}
+.work-list {grid-template-columns:1fr;gap:18px}
+.work-list .work-item {display:flex;align-items:center;gap:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.work-list .project-cover {width:18%;margin-bottom:0;border-radius:8px}
+.work-list .cover-tag,.thumb .cover-tag {display:none}
+.about-grid {grid-template-columns:1.4fr 1fr;gap:9%;align-items:center}
+.edu,.tag {background:var(--wash);border-radius:16px;padding:32px}
+.tag {padding:6px 12px;font-size:13px}
+.experience-row {display:grid; grid-template-columns:1fr 1fr 1.45fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.experience-row p {font-size:15px;line-height:1.6}
+.experience-row p:last-child {color:var(--sub)}
+.revealed {animation:enter .42s ease-out}
+@keyframes enter {from{opacity:.6;transform:translateY(10px)} to{opacity:1;transform:none}}
+@media(max-width:950px){
+.folio-wrap {width:90%}.masthead nav {gap:19px;margin-left:0}.hero {gap:3%}.hero h1 {font-size:7.5vw}
+}
+@media(max-width:767px){
+.mast-inner {height:68px}.masthead nav {display:none}.masthead nav.open {display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);padding:22px 5%;border-bottom:1px solid var(--line)}
+.hero {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:32px;padding:42px 0 52px}
+.portrait {width:clamp(145px,42vw,225px);border-radius:17px}
+.hero h1 {font-size:12.6vw;margin:13px 0 18px}
+.hero-text {margin-bottom:26px}
+.eyebrow {font-size:11px}
+.cta {padding:0 17px;font-size:13px;gap:10px}
+.cta.small {min-height:37px;padding:0 14px}
+.folio-section {padding:38px 0 48px}
+.folio-section h2 {font-size:clamp(24px,7.35vw,36px)}
+.folio-section h2 sup {font-size:11px;top:-1em;margin-left:5px}
+.section-head {margin-bottom:24px}
+.view-mode button {width:31px;height:30px}
+.work-grid,.about-grid,.experience-row {grid-template-columns:minmax(0,1fr);gap:32px}
+.experience-row {gap:10px}
+.work-list .work-item {gap:12px}.work-list .project-cover {width:24%}
+.work-list h3 {font-size:17px}
+.work-grid .project-cover {margin-bottom:14px}
+.work-list .project-cover {margin-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
