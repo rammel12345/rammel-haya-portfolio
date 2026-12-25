@@ -13,3 +13,17 @@
 .field,.editor :is(input:not([type=checkbox]),textarea),.contact :is(input,textarea) {display:block;width:100%;min-width:0;padding:12px 14px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .empty {padding:48px 20px;text-align:center;background:var(--wash);border-radius:12px}
 @media(max-width:660px){.project-row{gap:10px}.project-row h3{font-size:14px}.project-row p{font-size:12px}.project-row .tag{font-size:11px;padding:5px 7px}}
+
+.editor {max-width:740px}
+.editor .formkit-outer,.contact label {display:block;margin-bottom:20px;min-width:0}
+.editor .formkit-label,.contact label {font-size:14px;font-weight:550}
+.editor .formkit-inner,.contact :is(input,textarea) {margin-top:7px;font-weight:400}
+.editor [data-type=checkbox] .formkit-wrapper {display:flex;align-items:center;gap:10px;cursor:pointer}
+.editor [data-type=checkbox] .formkit-inner {margin-top:0;display:flex}
+.editor input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px}
+.editor [type=file]::file-selector-button {font-size:14px;background:var(--wash);border-radius:6px;margin-right:12px;padding:7px 10px;cursor:pointer}
+.editor .formkit-help,.editor .formkit-no-files,.editor .formkit-file-list {font-size:13px;color:var(--sub);margin-top:6px;overflow-wrap:anywhere}
+.editor .formkit-file-remove {text-decoration:underline;margin-left:12px}
+.editor .formkit-messages,.contact small {font-size:14px;display:block;margin-top:6px;color:#b91c1c}
+.dark .editor .formkit-messages,.dark .contact small {color:#fca5a5}
+@media(max-width:670px){.row-actions{width:100%;justify-content:end}}
