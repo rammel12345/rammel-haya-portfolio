@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -29,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        if (app()->isProduction() && str_starts_with(config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
         RateLimiter::for('contact', fn (Request $request) => Limit::perMinute(5)->by((string) $request->ip())
             ->response(fn (Request $request, array $headers) => $request->header('X-Inertia')
                 ? back()->withErrors(['message' => 'Too many attempts. Please wait one minute before sending again.'])

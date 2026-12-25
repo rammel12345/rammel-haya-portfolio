@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
+use App\Models\ProjectImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
@@ -48,7 +49,9 @@ class ProjectController extends Controller
         $file = $request->file('image');
 
         if ($file instanceof UploadedFile) {
-            $path = $file->store('projects', 'local');
+            $path = config('filesystems.database_images')
+                ? ProjectImage::store($file)
+                : $file->store('projects', 'local');
             if (! $path) {
                 throw ValidationException::withMessages(['image' => 'Could not store this image. Please try again.']);
             }
@@ -83,7 +86,9 @@ class ProjectController extends Controller
 
     private function removeFile(?string $path): void
     {
-        if ($path && str_starts_with($path, 'projects/')) {
+        if ($path && str_starts_with($path, 'database/')) {
+            ProjectImage::remove($path);
+        } elseif ($path && str_starts_with($path, 'projects/')) {
             Storage::disk('local')->delete($path);
         }
     }
