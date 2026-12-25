@@ -144,4 +144,11 @@
         @apply bg-background text-foreground;
     }
 }
-:root,.dark {--background:var(--paper);--foreground:var(--ink);--muted:var(--wash);--muted-foreground:var(--sub);--border:var(--line)}
+:root,
+.dark {
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --muted: var(--wash);
+    --muted-foreground: var(--sub);
+    --border: var(--line);
+}

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProjectRequest;
@@ -18,6 +19,7 @@ class ProjectController extends Controller
     public function index(): Response
     {
         Gate::authorize('viewAny', Project::class);
+
         return Inertia::render('ManageProjects', [
             'projects' => Project::latest('updated_at')->latest('id')->get(),
         ]);
@@ -26,27 +28,29 @@ class ProjectController extends Controller
     public function store(StoreProjectRequest $request): RedirectResponse
     {
         $this->saveProject(new Project, $request);
-        Inertia::flash('toast',['type'=>'success','message'=>'Project added.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Project added.']);
+
         return to_route('projects.index');
     }
 
     public function update(UpdateProjectRequest $request, Project $project): RedirectResponse
     {
         $this->saveProject($project, $request);
-        Inertia::flash('toast',['type'=>'success','message'=>'Project updated.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Project updated.']);
+
         return to_route('projects.index');
     }
 
     private function saveProject(Project $project, StoreProjectRequest $request): void
     {
         $old = $project->image_path;
-        $project->fill($request->safe()->except(['image','remove_image']));
+        $project->fill($request->safe()->except(['image', 'remove_image']));
         $file = $request->file('image');
 
         if ($file instanceof UploadedFile) {
-            $path = $file->store('projects','local');
-            if (!$path) {
-                throw ValidationException::withMessages(['image'=>'Could not store this image. Please try again.']);
+            $path = $file->store('projects', 'local');
+            if (! $path) {
+                throw ValidationException::withMessages(['image' => 'Could not store this image. Please try again.']);
             }
             $project->image_path = $path;
         } elseif ($request->boolean('remove_image')) {
@@ -72,13 +76,14 @@ class ProjectController extends Controller
         Gate::authorize('delete', $project);
         $project->deleteOrFail();
         $this->removeFile($project->image_path);
-        Inertia::flash('toast',['type'=>'success','message'=>'Project deleted.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Project deleted.']);
+
         return to_route('projects.index');
     }
 
     private function removeFile(?string $path): void
     {
-        if ($path && str_starts_with($path,'projects/')) {
+        if ($path && str_starts_with($path, 'projects/')) {
             Storage::disk('local')->delete($path);
         }
     }

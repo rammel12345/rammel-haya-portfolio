@@ -1,4 +1,5 @@
 # Progress log
+
 - Read the complete instructor guide and inspected the static HTML, CSS and four assets. No archive, JavaScript, CV or University Store Finder demo supplied. Leave the original Git repository and PDF in place.
 - Verified PHP 8.3.26 with both SQLite extensions, Composer 2.11.4 locally, Node 25.1.0, npm 11.6.2, Git 2.51 and Edge. No standalone Laravel installer or sqlite3 CLI required.
 - Selected official laravel/vue-starter-kit dev-main 3ee5f4b via Composer. Next implement schema, access, public pages, management and checkpoint before adding creation. Hosting, repository sharing and a personal recording need the owner.
@@ -7,3 +8,4 @@
 - v0.4 Starter sidebar, dashboard, filters and project listing complete. 2 public/list feature tests passed with 30 assertions. Production build succeeded. Preserve this state before implementing create.
 - v0.5 Pre-create branch preserved at a868a5c. Added project writes, validated private image storage and shared FormKit editor on main. Full regression pending.
 - v0.6 Contact messages now persist privately. Added inbox details, read markers, count and rate limiting. Next run visual and functional checks.
+- Review found the starter mobile drawer stayed open after navigation. Close on navigation. Adjusted wordmark accessible name and muted text contrast. Edge reports zero public and dashboard axe violations. PHP tests passed 51/51, 345 assertions, after allowing PHP temp files. Browser upload also needs the Windows temp directory.

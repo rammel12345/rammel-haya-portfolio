@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Requests;
 
 class UpdateProjectRequest extends StoreProjectRequest
@@ -11,6 +12,6 @@ class UpdateProjectRequest extends StoreProjectRequest
     protected function prepareForValidation(): void
     {
         // Require explicit publication choices to avoid publishing drafts accidentally.
-        $this->mergeIfMissing(['technologies'=>[]]);
+        $this->mergeIfMissing(['technologies' => []]);
     }
 }

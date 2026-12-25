@@ -1,4 +1,5 @@
 # IT 110 development agreement
+
 Read reports/PROGRESS.md first. The three-page instructor guide in the parent workspace governs acceptance. Keep the adjacent static site and guide unchanged. Never commit private files or invent experience, links, imagery or credentials.
 
 - Maintain a single Laravel application with Fortify, Inertia, Vue 3, TypeScript, Tailwind, the kit sidebar and right content panel. Use typed props, reusable components, thin controllers, Eloquent, migrations, factories and isolated tests.

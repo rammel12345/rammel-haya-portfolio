@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\User;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 
@@ -36,7 +37,7 @@ class CreateOwner extends Command
         }
         $user = new User(['name' => 'Rammel Haya', 'email' => $data['email'], 'password' => $data['password']]);
         $user->is_owner = true;
-        $user->email_verified_at = now();
+        $user->email_verified_at = Carbon::now();
         $user->save();
         $this->info('Owner created. Sign in at /login.');
 

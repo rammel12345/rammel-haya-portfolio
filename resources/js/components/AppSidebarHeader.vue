@@ -24,5 +24,6 @@ withDefaults(
                 <Breadcrumbs :breadcrumbs="breadcrumbs" />
             </template>
         </div>
-    <div class="ml-auto"><ThemeToggle/></div></header>
+        <div class="ml-auto"><ThemeToggle /></div>
+    </header>
 </template>
