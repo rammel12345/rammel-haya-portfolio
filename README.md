@@ -4,7 +4,7 @@ Portfolio owner · [Rammel Haya (@rammel12345)](https://github.com/rammel12345)
 
 **IT 110 · Web Systems and Technologies · Caraga State University · Version 1.0**
 
-A public developer portfolio and a private, single-owner workspace in one Laravel application. Projects are read from SQLite on every portfolio request. The owner can search, filter, create, edit, publish, unpublish and delete projects through the starter sidebar. Contact submissions go to a private inbox.
+A public developer portfolio and a private, single-owner workspace in one Laravel application. The hosted portfolio reads projects from Neon PostgreSQL. Local development uses SQLite. The owner can search, filter, create, edit, publish, unpublish and delete projects through the starter sidebar. Contact submissions go to a private inbox.
 
 [Portfolio](http://localhost:8000) · [Sign in](http://localhost:8000/login) · [Recording guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md) · [Requirements](documentation/REQUIREMENTS_TRACEABILITY.md) · [Test report](reports/TEST_REPORT.md)
 
@@ -83,6 +83,6 @@ PHPUnit uses in-memory SQLite. Browser QA needs Microsoft Edge, a free port 8179
 
 - Laravel 13, Fortify, Eloquent, Laravel Form Requests, SQLite, Vue 3, Inertia 3, FormKit, Tailwind CSS 4, TypeScript, Lucide and local Inter fonts. [Architecture and source provenance](documentation/PROJECT_BLUEPRINT.md) · [Schema](documentation/DATABASE_SCHEMA.md) · [Design](documentation/DESIGN_SYSTEM.md).
 - Main contains the complete implementation. The preserved `demo/add-project-start` branch at `a868a5c` supports genuine live implementation. Use the original repository or separate Git bundle for branches. See the [two-part video guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md).
-- [Private GitHub repository](https://github.com/rammel12345/rammel-haya-portfolio). Online hosting is pending. [Production instructions](documentation/DEPLOYMENT_GUIDE.md) cover persistent storage, account setup and live verification. The instructor needs access to the repository and recorded video.
+- [Private GitHub repository](https://github.com/rammel12345/rammel-haya-portfolio). [Live portfolio](https://rammel-haya-portfolio.onrender.com) · [Owner login](https://rammel-haya-portfolio.onrender.com/login). Render Free may take a minute to wake after inactivity. [Production instructions](documentation/DEPLOYMENT_GUIDE.md) cover persistent storage, account setup and live verification. The instructor needs access to the repository and recorded video.
 - The supplied CV informs the project descriptions, awards and experience. The [public CV](public/Rammel-Haya-CV.pdf) omits personal email and phone. Project screenshots remain labeled placeholders where unavailable. Local account email uses the log mailer. Recovery and verification by email in production require SMTP.
 - [Final validation](reports/FINAL_VALIDATION_REPORT.md) · [Technical handoff](documentation/TECHNICAL_HANDOFF.md) · [Progress](reports/PROGRESS.md).
