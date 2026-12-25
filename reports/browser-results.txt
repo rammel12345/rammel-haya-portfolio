@@ -1,0 +1,22 @@
+public-1440 captured without horizontal overflow
+portfolio-full captured without horizontal overflow
+Public axe violations 0
+public-dark captured without horizontal overflow
+public-768 captured without horizontal overflow
+public-390 captured without horizontal overflow
+Theme persistence, anchors, internal links, images, layout switch, detail and contact validated
+Missing CSRF token rejected with 419
+dashboard-390 captured without horizontal overflow
+dashboard-768 captured without horizontal overflow
+dashboard-1440 captured without horizontal overflow
+Dashboard axe violations 0
+manage-1440 captured without horizontal overflow
+manage-768 captured without horizontal overflow
+manage-390 captured without horizontal overflow
+validation-390 captured without horizontal overflow
+project-form captured without horizontal overflow
+Missing title blocked. Mobile creation, upload, filters and public persistence across PHP restart passed
+Edit, cancel, delete and public refresh passed
+inbox captured without horizontal overflow
+Inbox read persistence, logout, guest redirect and member 403 passed
+No unexpected console, page or HTTP errors. Edge 159.0.4402.78
