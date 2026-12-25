@@ -7,10 +7,10 @@ The working repository is the `application` folder inside FINAL PROJECT. The ori
 ## First session on the prepared machine
 
 1. Open [the portfolio](http://localhost:8000). If the server is no longer running, open PowerShell in application and run `php artisan serve --host=127.0.0.1 --port=8000`.
-2. In a trusted terminal in that directory, run `php artisan owner:create` once. Supply your email and a unique, confirmed password with at least 12 characters, mixed case, a digit and a symbol. Credentials stay on the machine. Do not show these prompts in the recording.
+2. On a new installation only, run `php artisan owner:create` once. Supply your email and a unique, confirmed password with at least 12 characters, mixed case, a digit and a symbol. Credentials stay on the machine. Do not show these prompts in the recording.
 3. [Sign in](http://localhost:8000/login) and use Dashboard Overview, Manage Projects and Inbox. The user menu at the foot of the sidebar contains Sign Out. Registration is off. For future starts only the server is needed. The local preview runs on loopback only. Stop a foreground server with Ctrl+C. If a hidden preview is running, identify the listener on port 8000 and verify its process and command before stopping it.
 
-The live workspace starts with six applied migrations, five published projects, no user records and no messages. Browser QA used a separate database. New projects default to published. Drafts and private image uploads require owner access. Contact messages are stored directly. No email service is required for the inbox.
+A fresh installation starts with six applied migrations, five published projects, no user records and no messages. Browser QA used a separate database. New projects default to published. Drafts and private image uploads require owner access. Contact messages are stored directly. No email service is required for the inbox.
 
 ## Toolchain used
 
@@ -46,4 +46,4 @@ For recording, use [the two-part guide](VIDEO_DEMONSTRATION_GUIDE.md) from the r
 
 [51 PHP tests, 345 assertions and browser checks](../reports/TEST_REPORT.md) passed. [Screenshots](../evidence), [rubric matrix](REQUIREMENTS_TRACEABILITY.md), [final validation](../reports/FINAL_VALIDATION_REPORT.md) and [production guide](DEPLOYMENT_GUIDE.md) detail the evidence and remaining work.
 
-The recommended submission path is a new private GitHub repository for this app, with main and the demonstration branch, separate from the original source portfolio. Confirm the destination before pushing. [Invite the instructor](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository) and confirm access. Record both video parts, check playback and submit both links. Hosting is an optional bonus. No remote access, deployment or video submission is claimed.
+Use the [private repository](https://github.com/rammel12345/rammel-haya-portfolio) for submission. [Invite the instructor](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository) and confirm access. Record both video parts, check playback and submit both links. Hosting is an optional bonus. Instructor access, deployment and video submission remain pending.

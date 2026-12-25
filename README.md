@@ -22,14 +22,14 @@ Screenshots use a disposable account and example message. Application data and p
 
 ## Run the prepared Windows workspace
 
-Open PowerShell in `application`. Database, key, dependencies and compiled assets are already present in this workspace. Open [localhost:8000](http://localhost:8000) if the server is running. For the first sign-in, run the interactive owner command. When the server is stopped, use the second command.
+Open PowerShell in `application`. Database, key, dependencies and compiled assets are already present in this workspace. Open [localhost:8000](http://localhost:8000) if the server is running. The prepared workspace already has an owner. Skip owner creation there. When the server is stopped, use the second command.
 
 ```powershell
 php artisan owner:create
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Enter your own email, then a unique password twice at the hidden prompts. Use 12–72 characters with uppercase and lowercase letters, a digit and a symbol. The command refuses a second owner. There is no default password, public registration or pre-created local user. Sign in at /login. The lower sidebar account menu includes Sign Out. Use Account Settings to manage the account, security and appearance. Keep the actual owner credentials private.
+Enter your own email, then a unique password twice at the hidden prompts. Use 12–72 characters with uppercase and lowercase letters, a digit and a symbol. The command refuses a second owner. There is no default password, public registration or seeded user. Sign in at /login. The lower sidebar account menu includes Sign Out. Use Account Settings to manage the account, security and appearance. Keep the actual owner credentials private.
 
 The supplied Windows machine has system Node 25, which Vite Plus excludes. In this workspace, activate the locally installed Node 26 for a PowerShell session before using npm. The local Composer tool is also available. These sibling tools are deliberately excluded from the ZIP.
 
@@ -81,6 +81,6 @@ PHPUnit uses in-memory SQLite. Browser QA needs Microsoft Edge, a free port 8179
 
 - Laravel 13, Fortify, Eloquent, Laravel Form Requests, SQLite, Vue 3, Inertia 3, FormKit, Tailwind CSS 4, TypeScript, Lucide and local Inter fonts. [Architecture and source provenance](documentation/PROJECT_BLUEPRINT.md) · [Schema](documentation/DATABASE_SCHEMA.md) · [Design](documentation/DESIGN_SYSTEM.md).
 - Main contains the complete implementation. The preserved `demo/add-project-start` branch at `a868a5c` supports genuine live implementation. Use the original repository or separate Git bundle for branches. See the [two-part video guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md).
-- No hosted URL or remote repository has been published. [Production instructions](documentation/DEPLOYMENT_GUIDE.md) cover persistent storage, account setup and live verification. The instructor needs access to the repository and recorded video.
+- [Private GitHub repository](https://github.com/rammel12345/rammel-haya-portfolio). Online hosting is pending. [Production instructions](documentation/DEPLOYMENT_GUIDE.md) cover persistent storage, account setup and live verification. The instructor needs access to the repository and recorded video.
 - The supplied CV informs the project descriptions, awards and experience. The [public CV](public/Rammel-Haya-CV.pdf) omits personal email and phone. Project screenshots remain labeled placeholders where unavailable. Local account email uses the log mailer. Recovery and verification by email in production require SMTP.
 - [Final validation](reports/FINAL_VALIDATION_REPORT.md) · [Technical handoff](documentation/TECHNICAL_HANDOFF.md) · [Progress](reports/PROGRESS.md).
