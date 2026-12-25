@@ -1,4 +1,4 @@
-# Test report · local version 1.0
+# Test report · version 1.0
 
 ## Automated checks
 
@@ -35,4 +35,12 @@ The runner starts a local PHP server on 8179 with a disposable SQLite file, isol
 
 The starter mobile drawer stayed open after navigation. An Inertia listener now closes it. The initial scan flagged muted contrast and an accessible name mismatch on the wordmark. Both were corrected before recapture. The form now focuses the first invalid field. Type checking exposed a Vue preview binding issue and an immutable date assignment. Both were resolved. Windows sandbox restrictions initially prevented cache generation and PHP upload temporary files. The cache helper and a normal Windows test process resolved those failures.
 
-Coverage is limited to local Edge and automated checks. No production host, real mail delivery, hardware passkey enrollment or cross-browser certification was tested. See [the README](../README.md) for reproduction.
+The checks above used local Edge and automated tests. Real mail delivery, hardware passkey enrollment and cross-browser certification remain untested. See [the README](../README.md) for reproduction.
+
+## Hosted verification
+
+- Render Free reported a successful deployment, and the service health endpoint returned HTTP 200. The public portfolio showed five projects and loaded the portrait and both project screenshots. Signed-out access to project management redirected to login. [Live portfolio](https://rammel-haya-portfolio.onrender.com)
+- The owner confirmed successful sign-in and project create, read, update and delete on the hosted site.
+- The owner's hosted inbox screenshot showed one received message with a read timestamp and zero unread messages.
+- The owner confirmed adding a project with an image successfully on the hosted site.
+- Persistence of uploaded images across a service restart has not been tested.
