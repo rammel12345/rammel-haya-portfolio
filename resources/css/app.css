@@ -3,6 +3,7 @@
 @import 'tw-animate-css';
 @import '@fontsource-variable/inter/index.css';
 @import './portfolio.css';
+@import './admin.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

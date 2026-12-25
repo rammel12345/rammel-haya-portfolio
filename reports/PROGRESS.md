@@ -4,3 +4,4 @@
 - Selected official laravel/vue-starter-kit dev-main 3ee5f4b via Composer. Next implement schema, access, public pages, management and checkpoint before adding creation. Hosting, repository sharing and a personal recording need the owner.
 - v0.2 Migrations and five seeds applied. Fortify registration excluded by the official installer. Owner command, hashed login, registration denial and non-owner access passed 2 tests with 17 assertions. Next build public and project list.
 - v0.3 Public index and detail pages query published projects by save time. Reused original portrait and portfolio screenshot. AI scope is limited to supplied descriptions. Academic systems remain concepts.
+- v0.4 Starter sidebar, dashboard, filters and project listing complete. 2 public/list feature tests passed with 30 assertions. Production build succeeded. Preserve this state before implementing create.

@@ -1,47 +1,22 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
-import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import { dashboard } from '@/routes';
-
-defineOptions({
-    layout: {
-        breadcrumbs: [
-            {
-                title: 'Dashboard',
-                href: dashboard(),
-            },
-        ],
-    },
-});
+import {Head,Link} from '@inertiajs/vue3';
+import {ArrowUpRight, FolderOpen, Inbox, Eye} from '@lucide/vue';
+import ProjectRow from '@/components/ProjectRow.vue';
+import type {Project} from '@/types/portfolio';
+defineOptions({layout:{breadcrumbs:[{title:'Dashboard Overview',href:'/dashboard'}]}});
+defineProps<{total:number;published:number;messages:number;unread:number;recent:Project[]}>();
 </script>
-
-<template>
-    <Head title="Dashboard" />
-
-    <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
-    >
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-        </div>
-        <div
-            class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
-        >
-            <PlaceholderPattern />
-        </div>
-    </div>
-</template>
+<template><Head title="Dashboard Overview"/>
+<main class="admin-panel">
+<div class="admin-heading">
+<div><h1>Overview</h1><p>Portfolio activity and recently saved work.</p></div>
+<Link href="/admin/projects" class="cta">Manage Projects <ArrowUpRight :size="16"/></Link></div>
+<div class="grid gap-4 sm:grid-cols-3">
+<div class="stat"><FolderOpen/>Projects<strong>{{total}}</strong><p>{{total-published}} drafts</p></div>
+<div class="stat"><Eye/>Published<strong>{{published}}</strong><Link href="/">View portfolio ↗</Link></div>
+<div class="stat"><Inbox/>Unread<strong>{{unread}}</strong><p>{{messages}} total messages</p></div>
+</div>
+<h2 class="mt-12 mb-4 text-xl font-semibold tracking-tight">Recently updated</h2>
+<ProjectRow v-for="project in recent" :key="project.id" :project="project"/>
+<p v-if="!recent.length" class="empty">No projects yet.</p>
+</main></template>
