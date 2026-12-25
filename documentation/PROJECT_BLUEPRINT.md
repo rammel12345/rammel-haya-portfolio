@@ -10,8 +10,8 @@ The original portfolio arrived as the existing sibling Git folder `my-portfolio/
 
 | Content                                             | Decision                                                                                                                                                          |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name, title and two AI project subjects             | From the owner's brief. No release, clinical outcome, employer, startup role or product link is implied.                                                          |
-| Student status, learning, skills, academic concepts | Adapted from index.html. Experience is limited to independent learning and coursework. No employment history was supplied.                                        |
+| Name, title and two AI project subjects             | From the brief and CV. No release or clinical outcome is implied.                                                                                                 |
+| Student status, learning, skills, academic concepts | Adapted from index.html. Roles, awards and updated skills come from the supplied CV.                                                                              |
 | Portrait and original static website                | Original profile.png and project1.png reused. The other two images show sample interfaces. Neutral labeled line art avoids implying they are implemented screens. |
 | Social contact                                      | The existing remote identifies the GitHub account. The original project anchors had no destination. Details now use local slugs. No invented external URLs.       |
 

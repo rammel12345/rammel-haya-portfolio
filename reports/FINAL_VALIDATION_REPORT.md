@@ -15,7 +15,7 @@
 
 ## Decisions and open work
 
-- All personal fields come from the brief and static site. No fabricated employment, CV, GitHub project links or product screenshots. The AI projects use only the supplied scope. Academic concepts are identified.
+- The subsequent personalization uses the supplied CV for roles, projects and awards. The public copy omits phone and email. Academic concepts remain labeled.
 - No real owner credentials were supplied or embedded. Run the interactive owner command once before signing in. Use SMTP before relying on emailed account recovery. Review the profile and any new content before sharing.
 - A hosted URL, hosted CRUD verification, repository access and personal video cannot be attested locally. No account was created externally. The instructor still needs the repository and video links. If hosting is authorized later, verify persistent storage and follow [the deployment steps](../documentation/DEPLOYMENT_GUIDE.md).
 - The app is intended for a single owner and a small portfolio. Browser coverage is local Edge. Test scope and remaining limitations are in [the test report](TEST_REPORT.md).

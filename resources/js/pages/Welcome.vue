@@ -2,6 +2,7 @@
 import { Head, Link } from '@inertiajs/vue3';
 import {
     ArrowDown,
+    Download,
     ArrowUp,
     ArrowUpRight,
     CodeXml,
@@ -22,12 +23,36 @@ import type { Project } from '@/types/portfolio';
 defineProps<{ projects: Project[] }>();
 const list = ref(false);
 const skills = [
-    { name: 'HTML', detail: 'Page structure', icon: CodeXml },
-    { name: 'CSS', detail: 'Responsive styling', icon: PanelsTopLeft },
-    { name: 'JavaScript', detail: 'Web interactions', icon: Braces },
-    { name: 'Java', detail: 'Programming fundamentals', icon: Terminal },
-    { name: 'SQL', detail: 'Database queries', icon: Database },
-    { name: 'Git', detail: 'Version control', icon: GitBranch },
+    {
+        name: 'Web',
+        detail: 'Vue 3, React, JavaScript, HTML, CSS, Pinia and Chart.js',
+        icon: CodeXml,
+    },
+    {
+        name: 'Desktop',
+        detail: 'Electron and electron-builder',
+        icon: PanelsTopLeft,
+    },
+    {
+        name: 'Mobile',
+        detail: 'Android, Kotlin, MediaPipe Pose and ONNX Runtime Mobile',
+        icon: Terminal,
+    },
+    {
+        name: 'Machine learning',
+        detail: 'Python and scikit-learn with SVM and Random Forest',
+        icon: Braces,
+    },
+    {
+        name: 'Backend and data',
+        detail: 'Firebase, PostgreSQL, row-level security, SQLite and REST APIs',
+        icon: Database,
+    },
+    {
+        name: 'Development tools',
+        detail: 'Git, SQL and Java fundamentals',
+        icon: GitBranch,
+    },
 ];
 let observer: IntersectionObserver | undefined;
 onMounted(() => {
@@ -65,8 +90,8 @@ onUnmounted(() => observer?.disconnect());
                     </p>
                     <h1 id="hero-title">Rammel Haya<span>.</span></h1>
                     <p class="hero-text">
-                        I build accessible web apps and explore uses for AI in
-                        healthcare and disaster response.
+                        I co-founded STREAM Tech and developed Disaster Connect,
+                        a web app for disaster response in Butuan City.
                     </p>
                     <div class="flex flex-wrap gap-3">
                         <a class="cta" href="#projects"
@@ -179,9 +204,10 @@ onUnmounted(() => observer?.disconnect());
                     <p
                         class="text-xl leading-relaxed tracking-tight md:text-3xl md:leading-snug"
                     >
-                        I’m an Information Systems student interested in the
-                        whole path from database design to the way a page feels
-                        to use. I’m also exploring AI and startup development.
+                        I study Information Systems at Caraga State University.
+                        My work connects people who need to share information
+                        across a distance, from stroke patients and their
+                        therapists to residents and disaster response teams.
                     </p>
                     <div class="edu">
                         <GraduationCap class="mb-7" />
@@ -194,17 +220,56 @@ onUnmounted(() => observer?.disconnect());
                 </div>
             </section>
             <section id="experience" class="folio-section reveal">
-                <div class="section-head"><h2>Experience</h2></div>
-                <div class="experience-row">
-                    <h3>Web development</h3>
-                    <p>Independent learning</p>
-                    <p>Building responsive pages with HTML and CSS.</p>
+                <div class="section-head">
+                    <h2>Experience</h2>
+                    <a class="cta small" href="/Rammel-Haya-CV.pdf" download
+                        >Download CV <Download :size="16"
+                    /></a>
                 </div>
                 <div class="experience-row">
-                    <h3>Database systems</h3>
-                    <p>Academic coursework</p>
+                    <h3>Co-Founder &amp; Chief Marketing Officer</h3>
+                    <p>STREAM Tech · 2026</p>
                     <p>
-                        Writing SQL queries and studying how to structure data.
+                        I co-founded the startup behind STREAM, an AI-assisted
+                        platform for stroke rehabilitation at home.
+                    </p>
+                </div>
+                <div class="experience-row">
+                    <h3>Full-Stack Developer</h3>
+                    <p>Disaster Connect</p>
+                    <p>
+                        I developed a web app that brings incident reports,
+                        evacuation monitoring and hazard analysis together for
+                        disaster response in Butuan City.
+                    </p>
+                </div>
+                <div class="experience-row">
+                    <h3>Full-stack development</h3>
+                    <p>IT 110 · Portfolio and dashboard</p>
+                    <p>
+                        My portfolio started as a static HTML and CSS site. Now
+                        I can publish projects and read messages in a Vue
+                        dashboard. Laravel validates each submission and saves
+                        it in SQLite.
+                    </p>
+                </div>
+            </section>
+            <section class="folio-section reveal">
+                <div class="section-head"><h2>Recognition</h2></div>
+                <div class="experience-row">
+                    <h3>2nd Runner-Up</h3>
+                    <p>STREAM Tech · DICT</p>
+                    <p>
+                        Philippine Startup Challenge Regional Pitching
+                        Competition
+                    </p>
+                </div>
+                <div class="experience-row">
+                    <h3>3rd Place</h3>
+                    <p>CSU-TBI · May 2026</p>
+                    <p>
+                        Pagsanyog 2026 University-Wide Startup Pitching
+                        Competition
                     </p>
                 </div>
             </section>
