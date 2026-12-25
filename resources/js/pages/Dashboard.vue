@@ -14,7 +14,7 @@ defineProps<{total:number;published:number;messages:number;unread:number;recent:
 <div class="grid gap-4 sm:grid-cols-3">
 <div class="stat"><FolderOpen/>Projects<strong>{{total}}</strong><p>{{total-published}} drafts</p></div>
 <div class="stat"><Eye/>Published<strong>{{published}}</strong><Link href="/">View portfolio ↗</Link></div>
-<div class="stat"><Inbox/>Unread<strong>{{unread}}</strong><p>{{messages}} total messages</p></div>
+<div class="stat"><Inbox/>Unread<strong>{{unread}}</strong><Link href="/admin/inbox">{{messages}} total messages ↗</Link></div>
 </div>
 <h2 class="mt-12 mb-4 text-xl font-semibold tracking-tight">Recently updated</h2>
 <ProjectRow v-for="project in recent" :key="project.id" :project="project"/>

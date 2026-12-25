@@ -6,3 +6,4 @@
 - v0.3 Public index and detail pages query published projects by save time. Reused original portrait and portfolio screenshot. AI scope is limited to supplied descriptions. Academic systems remain concepts.
 - v0.4 Starter sidebar, dashboard, filters and project listing complete. 2 public/list feature tests passed with 30 assertions. Production build succeeded. Preserve this state before implementing create.
 - v0.5 Pre-create branch preserved at a868a5c. Added project writes, validated private image storage and shared FormKit editor on main. Full regression pending.
+- v0.6 Contact messages now persist privately. Added inbox details, read markers, count and rate limiting. Next run visual and functional checks.

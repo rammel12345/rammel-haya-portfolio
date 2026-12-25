@@ -2,6 +2,7 @@
 import { Head,Link } from '@inertiajs/vue3';
 import { ArrowDown, ArrowUp, ArrowUpRight, CodeXml, Database, GitBranch, GraduationCap, LayoutGrid, List, PanelsTopLeft, Terminal, Braces } from '@lucide/vue';
 import { onMounted, onUnmounted, ref } from 'vue';
+import ContactForm from '@/components/ContactForm.vue';
 import PortfolioHeader from '@/components/PortfolioHeader.vue';
 import ProjectCover from '@/components/ProjectCover.vue';
 import type {Project} from '@/types/portfolio';
@@ -85,7 +86,7 @@ onUnmounted(()=>observer?.disconnect());
 </div>
 </section>
 <section id="contact" class="folio-section reveal">
-<h2>Get in touch</h2><a class="cta mt-6" href="https://github.com/rammel12345">GitHub <ArrowUpRight :size="17"/></a>
+<ContactForm/>
 </section>
 </main>
 <footer class="folio-wrap flex flex-wrap items-center justify-between gap-6 border-t py-8 text-sm">

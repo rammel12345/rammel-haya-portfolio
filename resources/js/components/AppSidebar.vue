@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { FolderOpen, LayoutGrid, ArrowUpRight, Settings } from '@lucide/vue';
+import { Inbox, FolderOpen, LayoutGrid, ArrowUpRight, Settings } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 
 import NavMain from '@/components/NavMain.vue';
@@ -24,6 +24,8 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },{
         title:'Manage Projects',href:'/admin/projects',icon:FolderOpen,
+    },{
+        title:'Inbox',href:'/admin/inbox',icon:Inbox,
     },{
         title:'View Portfolio',href:'/',icon:ArrowUpRight,
     },{

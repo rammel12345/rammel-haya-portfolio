@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -26,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        RateLimiter::for('contact', fn (Request $request) => Limit::perMinute(5)->by((string) $request->ip())
+            ->response(fn (Request $request, array $headers) => $request->header('X-Inertia')
+                ? back()->withErrors(['message'=>'Too many attempts. Please wait one minute before sending again.'])
+                : response('Too many attempts.',429,$headers)));
         Gate::define('owner', fn (User $user): bool => $user->is_owner === true);
     }
 
