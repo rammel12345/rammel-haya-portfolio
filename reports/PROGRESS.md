@@ -1,0 +1,4 @@
+# Progress log
+- Read the complete instructor guide and inspected the static HTML, CSS and four assets. No archive, JavaScript, CV or University Store Finder demo supplied. Leave the original Git repository and PDF in place.
+- Verified PHP 8.3.26 with both SQLite extensions, Composer 2.11.4 locally, Node 25.1.0, npm 11.6.2, Git 2.51 and Edge. No standalone Laravel installer or sqlite3 CLI required.
+- Selected official laravel/vue-starter-kit dev-main 3ee5f4b via Composer. Next implement schema, access, public pages, management and checkpoint before adding creation. Hosting, repository sharing and a personal recording need the owner.
