@@ -4,10 +4,10 @@
 
 ## Hosting decision
 
-| Option | Data and release considerations |
-| --- | --- |
-| Single Linux VPS with a persistent local disk (recommended for the course demo) | PHP-FPM, Nginx, TLS and persistent paths outside the release folder. SQLite suits a single application host with light write traffic. The owner manages patches and backups. |
-| [Render paid web service with a disk](https://render.com/docs/disks) | Mount persistent storage and put both SQLite and private images below the mount. Run migrations at runtime with the disk available. The build filesystem is unsuitable for live data. |
+| Option                                                                          | Data and release considerations                                                                                                                                                       |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Single Linux VPS with a persistent local disk (recommended for the course demo) | PHP-FPM, Nginx, TLS and persistent paths outside the release folder. SQLite suits a single application host with light write traffic. The owner manages patches and backups.          |
+| [Render paid web service with a disk](https://render.com/docs/disks)            | Mount persistent storage and put both SQLite and private images below the mount. Run migrations at runtime with the disk available. The build filesystem is unsuitable for live data. |
 
 Do not deploy SQLite on multiple replicas or use a temporary filesystem for uploads. A future multi-instance service would need a managed database and shared private file storage. That topology is outside this single-host release.
 

@@ -8,12 +8,12 @@ The three-page instructor guide governs acceptance. It permits Add or Edit for t
 
 The original portfolio arrived as the existing sibling Git folder `my-portfolio/`, with HTML, CSS and four assets. It contained no JavaScript or CV. No source ZIP was present. Both the folder and instructor PDF remain untouched in the parent workspace. The application has its own Git repository. Documentation, reports and evidence live inside it to keep the README portable.
 
-| Content | Decision |
-| --- | --- |
-| Name, title and two AI project subjects | From the owner's brief. No release, clinical outcome, employer, startup role or product link is implied. |
-| Student status, learning, skills, academic concepts | Adapted from index.html. Experience is limited to independent learning and coursework. No employment history was supplied. |
-| Portrait and original static website | Original profile.png and project1.png reused. The other two images show sample interfaces. Neutral labeled line art avoids implying they are implemented screens. |
-| Social contact | The existing remote identifies the GitHub account. The original project anchors had no destination. Details now use local slugs. No invented external URLs. |
+| Content                                             | Decision                                                                                                                                                          |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name, title and two AI project subjects             | From the owner's brief. No release, clinical outcome, employer, startup role or product link is implied.                                                          |
+| Student status, learning, skills, academic concepts | Adapted from index.html. Experience is limited to independent learning and coursework. No employment history was supplied.                                        |
+| Portrait and original static website                | Original profile.png and project1.png reused. The other two images show sample interfaces. Neutral labeled line art avoids implying they are implemented screens. |
+| Social contact                                      | The existing remote identifies the GitHub account. The original project anchors had no destination. Details now use local slugs. No invented external URLs.       |
 
 ## Request paths
 
