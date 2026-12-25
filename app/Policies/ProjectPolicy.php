@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Project;
+use App\Models\User;
+
+class ProjectPolicy
+{
+    public function view(?User $user, Project $project): bool
+    {
+        return $project->is_published || $user?->is_owner === true;
+    }
+
+    public function viewAny(User $user): bool
+    {
+        return $user->is_owner === true;
+    }
+}

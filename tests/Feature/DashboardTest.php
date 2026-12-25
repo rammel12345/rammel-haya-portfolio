@@ -16,9 +16,9 @@ class DashboardTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    public function test_authenticated_users_can_visit_the_dashboard()
+    public function test_the_owner_can_visit_the_dashboard()
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['is_owner' => true]);
         $this->actingAs($user);
 
         $response = $this->get(route('dashboard'));
