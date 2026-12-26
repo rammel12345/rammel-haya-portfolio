@@ -16,3 +16,7 @@
 - Added the supplied STREAM landing page and Disaster Connect portal captures with full-size links. Edge verified original bytes and three widths. Portfolio tests and bundled draft visibility checks passed.
 - Phase 2 · Verified the local owner account and created the private GitHub repository rammel12345/rammel-haya-portfolio. Keep the original static site separate. Instructor invitation and hosting remain pending.
 - Phase 3 · Render Free and Neon candidate prepared locally. Temporary PostgreSQL 17 migrations and duplicate initialization passed. Final Laravel suite passed 54 tests / 365 assertions and PHPStan passed. Docker build and hosted checks pending. Accounts and public release approval needed. See deployment/FREE_HOSTING.md.
+
+## Recording completion update
+
+Owner reports both recording parts completed. Deployment is live with the color portrait and mobile layout and swipe updates. Final video playback and sharing, instructor repository access and submission remain pending. Physical-device swipe confirmation and uploaded-image persistence across restart remain unverified.
