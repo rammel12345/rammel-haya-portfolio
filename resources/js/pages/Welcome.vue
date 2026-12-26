@@ -121,7 +121,7 @@ onUnmounted(() => observer?.disconnect());
                 </div>
                 <div class="portrait">
                     <img
-                        src="/profile.png"
+                        src="/profile-color.png"
                         alt="Rammel Haya"
                         width="1254"
                         height="1254"
