@@ -9,7 +9,10 @@ const props = defineProps<{ projects: Project[] }>();
 const index = ref(0);
 const current = computed(() => props.projects[index.value]);
 const direction = ref('next');
-let touchStart: { x: number; y: number } | null = null;
+const dragOffset = ref(0);
+const dragging = ref(false);
+let pointerStart: { id: number; x: number; y: number } | null = null;
+let suppressClick = false;
 
 watch(() => props.projects, () => {
     index.value = Math.min(index.value, Math.max(0, props.projects.length - 1));
@@ -28,19 +31,47 @@ function onKey(event: KeyboardEvent) {
     }
 }
 
-function startTouch(event: TouchEvent) {
-    const touch = event.changedTouches[0];
-    touchStart = { x: touch.clientX, y: touch.clientY };
+function startDrag(event: PointerEvent) {
+    if (!event.isPrimary || event.button !== 0 || props.projects.length < 2) return;
+    suppressClick = false;
+    pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
 }
 
-function endTouch(event: TouchEvent) {
-    if (!touchStart) return;
-    const touch = event.changedTouches[0];
-    const distance = touch.clientX - touchStart.x;
-    if (Math.abs(distance) > 60 && Math.abs(distance) > Math.abs(touch.clientY - touchStart.y)) {
-        select(index.value + (distance < 0 ? 1 : -1));
+function moveDrag(event: PointerEvent) {
+    if (!pointerStart || pointerStart.id !== event.pointerId) return;
+    const distance = event.clientX - pointerStart.x;
+    const vertical = event.clientY - pointerStart.y;
+    if (!dragging.value && Math.abs(vertical) > 10 && Math.abs(vertical) > Math.abs(distance)) {
+        pointerStart = null;
+        return;
     }
-    touchStart = null;
+    if (Math.abs(distance) > 8 && Math.abs(distance) > Math.abs(vertical)) {
+        dragging.value = true;
+        suppressClick = true;
+        (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    }
+    if (dragging.value) dragOffset.value = Math.max(-160, Math.min(160, distance));
+}
+
+function endDrag(event: PointerEvent) {
+    if (!pointerStart || pointerStart.id !== event.pointerId) return;
+    const distance = event.clientX - pointerStart.x;
+    const shouldSlide = dragging.value && Math.abs(distance) > 60;
+    cancelDrag();
+    if (shouldSlide) select(index.value + (distance < 0 ? 1 : -1));
+}
+
+function cancelDrag() {
+    pointerStart = null;
+    dragging.value = false;
+    dragOffset.value = 0;
+}
+
+function guardClick(event: MouseEvent) {
+    if (!suppressClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
 }
 </script>
 
@@ -53,9 +84,9 @@ function endTouch(event: TouchEvent) {
                 <button type="button" aria-label="Next project" aria-controls="project-slide" @click="select(index + 1)"><ArrowRight :size="22" /></button>
             </div>
         </div>
-        <div v-if="current" class="carousel-window" @touchstart.passive="startTouch" @touchend.passive="endTouch" @touchcancel="touchStart = null">
+        <div v-if="current" class="carousel-window" :class="{ dragging }" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @lostpointercapture="cancelDrag" @click.capture="guardClick" @dragstart.prevent>
             <Transition :name="'project-' + direction" mode="out-in">
-                <article id="project-slide" :key="current.id" class="project-slide" role="group" aria-roledescription="slide" :aria-label="`${index + 1} of ${projects.length}`">
+                <article id="project-slide" :key="current.id" class="project-slide" :style="dragging ? { transform: `translateX(${dragOffset}px)` } : undefined" role="group" aria-roledescription="slide" :aria-label="`${index + 1} of ${projects.length}`">
                     <Link :href="'/projects/' + current.slug" class="carousel-image" :aria-label="'View ' + current.title"><ProjectCover :project="current" /></Link>
                     <div class="carousel-copy">
                         <p class="eyebrow">{{ current.category }}</p>
@@ -82,6 +113,8 @@ function endTouch(event: TouchEvent) {
 .carousel-arrows button:hover { background:var(--ink); color:var(--paper); }
 button:focus-visible,a:focus-visible { outline:2px solid var(--ink); outline-offset:5px; }
 .carousel-window { overflow:hidden; border:1px solid var(--line); border-radius:22px; background:var(--wash); }
+.carousel-window { touch-action:pan-y pinch-zoom; cursor:grab; user-select:none; }
+.carousel-window.dragging,.carousel-window.dragging a { cursor:grabbing; }
 .project-slide { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; min-height:410px; }
 .carousel-image { display:flex; align-items:center; padding:32px; min-width:0; align-self:stretch; }
 .carousel-image :deep(.project-cover) { width:100%; box-shadow:0 12px 35px #0000000d; }
