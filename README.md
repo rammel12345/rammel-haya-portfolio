@@ -304,26 +304,6 @@ tests/                    PHP tests and browser runner
 tools/                    Windows installation helper
 ~~~
 
-## Recording and submission
-
-The owner reports completing the coding demonstration and finished-application walkthrough. The video link has not been added to this repository.
-
-The preserved demo/add-project-start branch points to **06d6914** and provides a working project list before Add Project is implemented. The completed application is on main. Older guides may reference the earlier identifier from before the Git author-history update.
-
-To prepare a separate recording checkout from an existing repository
-
-~~~bash
-git clone --no-hardlinks --branch demo/add-project-start . ../recording
-cd ../recording
-git switch -c recording/add-project
-~~~
-
-Follow local setup using a separate environment, key and database. Use a distinct port and session-cookie name. Install that checkout's dependencies and build its frontend. Preserve the demo branch as the starting checkpoint.
-
-The recording demonstrates implementing Add Project, followed by a walkthrough of the public portfolio, protected dashboard, CRUD, validation, uploads and inbox. See [the recording guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md).
-
-Submit the live portfolio, repository and video links, plus a source archive if requested. Grant instructor access to this private repository and confirm video playback and viewing permission before submission.
-
 ## Troubleshooting
 
 | Symptom | Action |
