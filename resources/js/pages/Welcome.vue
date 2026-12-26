@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head } from '@inertiajs/vue3';
 import {
     ArrowDown,
     Download,
@@ -15,13 +15,13 @@ import {
     Terminal,
     Braces,
 } from '@lucide/vue';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 import ContactForm from '@/components/ContactForm.vue';
 import PortfolioHeader from '@/components/PortfolioHeader.vue';
-import ProjectCover from '@/components/ProjectCover.vue';
+import ProjectCarousel from '@/components/ProjectCarousel.vue';
 import type { Project } from '@/types/portfolio';
 defineProps<{ projects: Project[] }>();
-const list = ref(false);
+
 const skills = [
     {
         name: 'Web',
@@ -129,75 +129,7 @@ onUnmounted(() => observer?.disconnect());
                     />
                 </div>
             </section>
-            <section id="projects" class="folio-section">
-                <div class="section-head">
-                    <h2>
-                        Selected projects<sup>{{
-                            String(projects.length).padStart(2, '0')
-                        }}</sup>
-                    </h2>
-                    <div
-                        class="view-mode"
-                        role="group"
-                        aria-label="Project layout"
-                    >
-                        <button
-                            aria-label="Grid view"
-                            :aria-pressed="!list"
-                            @click="list = false"
-                        >
-                            <LayoutGrid :size="17" />
-                        </button>
-                        <button
-                            aria-label="List view"
-                            :aria-pressed="list"
-                            @click="list = true"
-                        >
-                            <List :size="19" />
-                        </button>
-                    </div>
-                </div>
-                <div
-                    v-if="projects.length"
-                    class="work-grid"
-                    :class="{ 'work-list': list }"
-                >
-                    <Link
-                        v-for="project in projects"
-                        :key="project.id"
-                        :href="'/projects/' + project.slug"
-                        class="work-item group"
-                    >
-                        <ProjectCover :project="project" />
-                        <div class="min-w-0 flex-1">
-                            <div
-                                class="flex items-center justify-between gap-3"
-                            >
-                                <h3>{{ project.title }}</h3>
-                                <ArrowUpRight
-                                    class="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                    :size="22"
-                                />
-                            </div>
-                            <p class="mt-1.5 text-sm text-muted-foreground">
-                                {{ project.category }}
-                                <span v-if="project.is_featured">
-                                    · Featured</span
-                                >
-                            </p>
-                            <p
-                                v-if="!list"
-                                class="mt-3 line-clamp-2 text-[15px] leading-relaxed"
-                            >
-                                {{ project.description }}
-                            </p>
-                        </div>
-                    </Link>
-                </div>
-                <p v-else class="rounded-2xl bg-muted p-10 text-center">
-                    No projects published yet.
-                </p>
-            </section>
+            <ProjectCarousel :projects="projects" />
             <section id="about" class="folio-section reveal">
                 <div class="section-head"><h2>About me</h2></div>
                 <div class="about-grid">
