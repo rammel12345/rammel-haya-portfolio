@@ -1,51 +1,104 @@
 # Rammel Haya · Personal Developer Portfolio & Admin Dashboard
 
-Portfolio owner · [Rammel Haya (@rammel12345)](https://github.com/rammel12345)
+**IT 110 · Web Systems and Technologies · Caraga State University**
 
-**IT 110 · Web Systems and Technologies · Caraga State University · Version 1.0**
+A public developer portfolio and a private owner dashboard built with Laravel, Vue and Inertia. Visitors can explore published projects, download the public CV and send messages. The owner can manage projects and read contact submissions through the dashboard.
 
-A public developer portfolio and a private, single-owner workspace in one Laravel application. The hosted portfolio reads projects from Neon PostgreSQL. Local development uses SQLite. The owner can search, filter, create, edit, publish, unpublish and delete projects through the starter sidebar. Contact submissions go to a private inbox.
+**[Live portfolio](https://rammel-haya-portfolio.onrender.com) · [Owner sign-in](https://rammel-haya-portfolio.onrender.com/login) · [GitHub profile](https://github.com/rammel12345)**
 
-[Portfolio](http://localhost:8000) · [Sign in](http://localhost:8000/login) · [Recording guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md) · [Requirements](documentation/REQUIREMENTS_TRACEABILITY.md) · [Test report](reports/TEST_REPORT.md)
+## Contents
 
-## Public portfolio
+- [Features](#features)
+- [Technology and architecture](#technology-and-architecture)
+- [Screenshots](#screenshots)
+- [Local installation](#local-installation)
+- [Owner account](#owner-account)
+- [Development commands](#development-commands)
+- [Configuration and storage](#configuration-and-storage)
+- [Validation and access control](#validation-and-access-control)
+- [Testing and verification](#testing-and-verification)
+- [Deployment](#deployment)
+- [Project structure](#project-structure)
+- [Recording and submission](#recording-and-submission)
+- [Troubleshooting](#troubleshooting)
+- [Supporting documentation](#supporting-documentation)
 
-![Public portfolio with Rammel Haya's profile and selected work](evidence/public-1440.png)
+## Features
 
-[Mobile](evidence/public-390.png) · [Tablet](evidence/public-768.png) · [Dark theme](evidence/public-dark.png) · [Full page](evidence/portfolio-full.png)
+### Public portfolio
 
-## Owner workspace
+- Profile, education, experience, recognition and technical skills based on the owner's supplied information.
+- Color portrait, locally hosted Inter fonts and downloadable public CV.
+- Published projects loaded from the database with individual detail pages.
+- Selected-project carousel with arrow buttons, project selectors, keyboard navigation, mouse dragging and touch-swipe handlers.
+- Responsive layouts, mobile navigation and persistent light/dark appearance.
+- Contact form connected to the owner's private inbox.
 
-![Starter sidebar and project and inbox counts](evidence/dashboard-1440.png)
+The featured work includes STREAM and Disaster Connect, alongside the original personal portfolio. Academic concept entries are identified as concepts. The owner controls publication, so the public project count can differ from the initial seed.
 
-[Manage Projects](evidence/manage-1440.png) · [Mobile management](evidence/manage-390.png) · [FormKit](evidence/project-form.png) · [Missing title](evidence/validation-390.png) · [Inbox](evidence/inbox.png)
+### Owner workspace
 
-Screenshots use a disposable account and example message. Application data and passwords are excluded from the repository.
+- Authenticated dashboard with project and unread-message counts.
+- Project creation, viewing, editing and deletion.
+- Search, category filtering and deletion confirmation.
+- FormKit forms with Laravel validation feedback.
+- Title, description, category, technologies, project URL and GitHub URL.
+- Cover image upload, replacement and removal.
+- Featured and published/draft controls.
+- Private inbox with message details, read status and unread counts.
+- Account settings through the Laravel starter authentication interface.
 
-## Run the prepared Windows workspace
+## Technology and architecture
 
-Open PowerShell in `application`. Database, key, dependencies and compiled assets are already present in this workspace. Open [localhost:8000](http://localhost:8000) if the server is running. The prepared workspace already has an owner. Skip owner creation there. When the server is stopped, use the second command.
+| Layer | Implementation |
+| --- | --- |
+| Server | PHP 8.3+, Laravel 13 and Eloquent |
+| Authentication | Laravel Fortify, owner gates/middleware and model policies |
+| Validation | Laravel Form Requests |
+| Frontend | Vue 3, TypeScript and Inertia 3 |
+| Forms | FormKit and Inertia form submission |
+| Styling | Tailwind CSS 4, custom portfolio CSS and Lucide icons |
+| Build | Vite Plus and Laravel Wayfinder |
+| Local database | SQLite |
+| Hosted database | Neon PostgreSQL |
+| Hosting | Render Free Docker web service |
+| Verification | PHPUnit, PHPStan/Larastan, Pint, Vue type checks and Playwright |
 
-```powershell
-php artisan owner:create
-php artisan serve --host=127.0.0.1 --port=8000
-```
+Dependency constraints are recorded in [composer.json](composer.json) and [package.json](package.json). The lockfiles identify resolved dependencies.
 
-Enter your own email, then a unique password twice at the hidden prompts. Use 12–72 characters with uppercase and lowercase letters, a digit and a symbol. The command refuses a second owner. There is no default password, public registration or seeded user. Sign in at /login. The lower sidebar account menu includes Sign Out. Use Account Settings to manage the account, security and appearance. Keep the actual owner credentials private.
+Laravel routes receive requests and controllers load data through Eloquent. Inertia passes that data to Vue pages. Project submissions pass authentication, authorization and validation before the controller saves the accepted fields. A successful save returns to management with updated records. Public pages display published projects.
 
-The supplied Windows machine has system Node 25, which Vite Plus excludes. In this workspace, activate the locally installed Node 26 for a PowerShell session before using npm. The local Composer tool is also available. These sibling tools are deliberately excluded from the ZIP.
+The project extends the official Laravel Vue starter kit with the portfolio, project management and inbox features. Source provenance is described in [the project blueprint](documentation/PROJECT_BLUEPRINT.md).
 
-```powershell
-$env:Path = "$(Resolve-Path ../.tools/node/node_modules/node-win-x64/bin);$env:Path"
-node --version
-php ../.tools/composer.phar --version
-```
+## Screenshots
 
-## Fresh clone or extracted ZIP
+These earlier local verification captures document the tested workflow. They precede the current color portrait and selected-project carousel. Visit the live portfolio for the current public design.
 
-Use PHP 8.3+ with Laravel's [required extensions](https://laravel.com/docs/13.x/deployment), PDO SQLite, SQLite3, Fileinfo and GD for image tests. Provide a writable PHP temp directory, Composer 2, Git and npm with Node 22.18+, 24.11+ on those respective major lines, or 26+. Prefer a short, private, local path. PowerShell 7 examples follow. Run these once in a **new** checkout.
+![Earlier desktop portfolio verification capture](evidence/public-1440.png)
 
-```powershell
+![Owner dashboard using demonstration data](evidence/dashboard-1440.png)
+
+[Mobile](evidence/public-390.png) · [Tablet](evidence/public-768.png) · [Dark appearance](evidence/public-dark.png) · [Manage projects](evidence/manage-1440.png) · [Mobile management](evidence/manage-390.png) · [Project form](evidence/project-form.png) · [Validation](evidence/validation-390.png) · [Inbox](evidence/inbox.png)
+
+Evidence uses demonstration accounts and messages. Private databases and credentials are excluded from source control.
+
+## Local installation
+
+### Prerequisites
+
+- PHP 8.3+ with the extensions required by the installed Laravel dependencies.
+- PDO SQLite and SQLite3 for local development, plus Fileinfo and GD for image validation/tests.
+- Composer 2, Git and npm.
+- A supported Node version for the locked tools. Use Node 24.11+ on the 24 line or Node 26+. The prepared workspace uses Node 26. System Node 25 produced unsupported-engine warnings during setup.
+- Writable PHP temporary storage and application storage/cache directories.
+
+### Fresh checkout using PowerShell
+
+The repository is private. Clone it with an account that has access.
+
+~~~powershell
+git clone https://github.com/rammel12345/rammel-haya-portfolio.git
+Set-Location rammel-haya-portfolio
 Copy-Item .env.example .env
 New-Item -ItemType File database/database.sqlite
 composer install
@@ -55,34 +108,248 @@ php artisan owner:create
 npm.cmd ci
 npm.cmd run build
 php artisan serve --host=127.0.0.1 --port=8000
-```
+~~~
 
-When Windows reports that bootstrap/cache must be writable even though you can create files, use `./tools/Install-PHP.ps1` in place of composer install. It uses a temporary cache on the same drive during installation. With the original local tools available, use `./tools/Install-PHP.ps1 -ComposerPhar ../.tools/composer.phar`. On macOS or Linux use cp, touch and npm in place of the Windows equivalents.
+Open **http://localhost:8000** and sign in at **http://localhost:8000/login**.
 
-Keep `DB_CONNECTION=sqlite`, leave DB_DATABASE unset for the local default and set APP_URL to the actual origin. The example disables debug pages and encrypts sessions. Never regenerate an existing application key as a routine launch step. The initial seed adds five project summaries. Future schema updates use `php artisan migrate`. Repeating the seed can restore deleted examples. The private local disk holds uploaded images without a public symlink. SQLite, uploaded content, logs, credentials and dependencies stay outside Git.
+### Fresh checkout using Git Bash, Linux or macOS
 
-## Development and verification
+~~~bash
+git clone https://github.com/rammel12345/rammel-haya-portfolio.git
+cd rammel-haya-portfolio
+cp .env.example .env
+touch database/database.sqlite
+composer install
+php artisan key:generate
+php artisan migrate --seed
+php artisan owner:create
+npm ci
+npm run build
+php artisan serve --host=127.0.0.1 --port=8000
+~~~
 
-For live changes, run `npm.cmd run dev` in a second terminal alongside Artisan. Stop Vite before checking the production build. Build with `npm.cmd run build` and serve the application through PHP. Run the following inside the repository with the development dependencies installed.
+These commands assume a fresh checkout. Set APP_URL to the local server's actual origin. The example environment uses SQLite, encrypted database sessions and disabled debug pages. The initial seed creates five project summaries. Repeating the seed can restore deleted seeded examples.
 
-```powershell
+### Existing prepared workspace
+
+From an already configured application directory, start the server.
+
+~~~bash
+php artisan serve --host=127.0.0.1 --port=8000
+~~~
+
+Retain the existing environment, database and application key. Generate a key during first setup and preserve it for later launches. Apply later schema changes with php artisan migrate.
+
+## Owner account
+
+On a fresh local installation, run the following after migrations.
+
+~~~bash
+php artisan owner:create
+~~~
+
+Enter the owner's email and a password at the interactive prompts. Passwords use hidden entry and require 12–72 characters, uppercase and lowercase letters, a number and a symbol. The command refuses a second owner.
+
+Public registration is disabled. Credentials are managed privately. After signing in, use Dashboard Overview, Manage Projects, Inbox or Account Settings. The sidebar account menu includes Sign Out.
+
+Hosted first-time provisioning uses secret initialization variables and preserves an existing owner.
+
+## Development commands
+
+Run the PHP server and frontend development server in separate terminals.
+
+~~~bash
+php artisan serve --host=127.0.0.1 --port=8000
+~~~
+
+~~~bash
+npm run dev
+~~~
+
+To inspect a production-style build, stop the frontend development server and run npm run build. Keep the PHP server running.
+
+### Prepared Windows tools
+
+The original workspace includes a sibling .tools folder outside this repository and source archive. The commands below apply when that folder exists. Fresh clones can use normally installed compatible Node and Composer.
+
+PowerShell build command from the application directory
+
+~~~powershell
+& ../.tools/node/node_modules/node-win-x64/bin/node.exe ./node_modules/vite-plus/bin/vp build
+~~~
+
+Git Bash equivalent
+
+~~~bash
+../.tools/node/node_modules/node-win-x64/bin/node.exe ./node_modules/vite-plus/bin/vp build
+~~~
+
+## Configuration and storage
+
+| Variable | Purpose |
+| --- | --- |
+| APP_URL | Local application's actual origin. Hosted startup uses Render's external URL. |
+| APP_KEY | Permanent encryption key, generated privately during first setup. |
+| APP_DEBUG | Disabled in the example and production configuration. |
+| DB_CONNECTION | sqlite locally and pgsql on the configured host. |
+| DB_URL | Secret hosted PostgreSQL connection URI. |
+| DATABASE_IMAGES | Enables database-backed uploaded images for hosting. |
+| SESSION_DRIVER | Database-backed sessions. |
+| SESSION_COOKIE | Use distinct names for separate local practice copies. |
+| SESSION_SECURE_COOKIE | Enabled for the HTTPS deployment. |
+| MAIL_MAILER | Local example logs mail. Hosted configuration uses the array mailer. |
+| INITIAL_OWNER_EMAIL / INITIAL_OWNER_HASH | Private first-time hosted owner provisioning values. |
+
+Local SQLite installations store uploaded images in private application storage and serve them through application routes. Hosted database-image mode stores uploaded image data in PostgreSQL. Base64 encoding adds storage overhead. Bundled screenshots and the portrait ship with the application.
+
+Contact submissions are stored in the inbox database. Email delivery requires a configured mail provider. Configure and verify outbound mail before relying on email recovery or verification messages.
+
+Preserve the production application key and keep private database backups. Environment files, connection strings, credentials, private databases, uploaded content, logs and generated dependencies stay outside Git. The public CV omits the supplied personal phone and email.
+
+## Validation and access control
+
+| Field or action | Rule |
+| --- | --- |
+| Title | Required string, maximum 120 characters |
+| Category | Required string, maximum 60 characters |
+| Description | Required string, maximum 5,000 characters |
+| Project/GitHub links | Optional HTTP(S) URLs, maximum 2,048 characters, embedded credentials rejected |
+| Technologies | Up to 16 distinct strings, maximum 40 characters each |
+| Image | JPEG, PNG or WebP, maximum 2 MiB and 4,096 × 4,096 pixels |
+| Featured/published state | Boolean values validated by the request |
+| Management | Signed-in, verified owner required |
+| Public project access | Published content visible to visitors, with policy controls for drafts |
+
+FormKit gives browser feedback. Laravel Form Requests enforce server validation and model policies enforce permissions. CSRF protection, contact throttling and explicit validated-field handling are covered by the application and feature tests.
+
+## Testing and verification
+
+Run checks from the repository root with development dependencies installed.
+
+~~~bash
 php artisan test
 php vendor/bin/pint --test
 php vendor/bin/phpstan analyse --memory-limit=768M
-npm.cmd run check
-npm.cmd run types:check
-npm.cmd run build
+npm run check
+npm run types:check
+npm run build
 node tests/Browser/verify.mjs
-```
+~~~
 
-PHPUnit uses in-memory SQLite. Browser QA needs Microsoft Edge, a free port 8179, working PHP upload temp storage and the compiled assets. It regenerates evidence using a disposable file database. The test controls only its own server. Do not run with production configuration cached.
+Use npm.cmd on PowerShell if execution policy blocks the npm PowerShell shim.
 
-**Verified locally.** All 51 tests passed with 345 assertions. Edge checks covered 390, 768 and 1440 px. The suite verified a missing title, owner sign-in, create with an upload, a server restart, public refresh after edits and deletion, contact submission, marking a message read, guest redirect and signed-in non-owner denial. No unexpected page or console errors occurred. See the [browser log](reports/browser-results.txt).
+PHPUnit uses in-memory SQLite. The browser runner needs Microsoft Edge, free port 8179, built assets and writable PHP upload temporary storage. It uses disposable data and isolated image storage and controls its own test server. Run it with local configuration.
 
-## Implementation and submission
+### Verification scope
 
-- Laravel 13, Fortify, Eloquent, Laravel Form Requests, SQLite, Vue 3, Inertia 3, FormKit, Tailwind CSS 4, TypeScript, Lucide and local Inter fonts. [Architecture and source provenance](documentation/PROJECT_BLUEPRINT.md) · [Schema](documentation/DATABASE_SCHEMA.md) · [Design](documentation/DESIGN_SYSTEM.md).
-- Main contains the complete implementation. The preserved `demo/add-project-start` branch at `a868a5c` supports genuine live implementation. Use the original repository or separate Git bundle for branches. See the [two-part video guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md).
-- [Private GitHub repository](https://github.com/rammel12345/rammel-haya-portfolio). [Live portfolio](https://rammel-haya-portfolio.onrender.com) · [Owner login](https://rammel-haya-portfolio.onrender.com/login). Render Free may take a minute to wake after inactivity. [Production instructions](documentation/DEPLOYMENT_GUIDE.md) cover persistent storage, account setup and live verification. The instructor needs access to the repository and recorded video.
-- The supplied CV informs the project descriptions, awards and experience. The [public CV](public/Rammel-Haya-CV.pdf) omits personal email and phone. Project screenshots remain labeled placeholders where unavailable. Local account email uses the log mailer. Recovery and verification by email in production require SMTP.
-- [Final validation](reports/FINAL_VALIDATION_REPORT.md) · [Technical handoff](documentation/TECHNICAL_HANDOFF.md) · [Progress](reports/PROGRESS.md).
+- The original checked-in automated report records 51 passing tests and 345 assertions, PHPStan level 7 with zero errors, passing formatting/type checks and a successful production build. These figures describe that recorded run.
+- Local browser checks covered 390, 768 and 1,440 pixel widths, sign-in, validation, uploads, CRUD, public refreshes, contact submission and inbox read status.
+- A local uploaded image and project survived a local server restart.
+- The owner confirmed hosted sign-in, CRUD and image upload. A hosted inbox screenshot showed a received message and read status.
+- The latest mobile update built successfully. The live page had no horizontal overflow at 390 pixels, the portrait was centered and arrow navigation changed the selected project.
+- The owner reports completing both video recording parts.
+
+Physical-phone swipe behavior and hosted uploaded-image persistence across a service restart remain unconfirmed. Video playback and sharing access require confirmation. Earlier test and audit results describe their original runs.
+
+See [the test report](reports/TEST_REPORT.md), [browser results](reports/browser-results.txt) and [PHPUnit report](reports/phpunit.json).
+
+## Deployment
+
+The live application uses a Render Free Docker web service and Neon PostgreSQL. Configuration is tracked in [render.yaml](render.yaml), [Dockerfile](Dockerfile), [.dockerignore](.dockerignore) and [deployment/start.sh](deployment/start.sh).
+
+The service is configured for Singapore, a health check at /up and manual deployments. An idle free instance can take time to wake. Visit the portfolio before demonstrating it.
+
+### Initial deployment to a new environment
+
+1. Create an empty PostgreSQL database and obtain its SSL connection URI privately.
+2. Connect the repository to a Render Blueprint and review the configured Free web service.
+3. Supply a deployment-specific APP_KEY, private DB_URL, INITIAL_OWNER_EMAIL and INITIAL_OWNER_HASH through secret environment settings.
+4. Generate the bcrypt hash privately with php deployment/owner-hash.php. Preserve the complete hash when entering it.
+5. Deploy. Startup applies migrations and initializes the owner and seed projects on an empty database. Initialization preserves existing owner and project data.
+6. Verify /up, public pages, login, guest redirects, CRUD, uploads and inbox behavior. Check persistence across a restart.
+7. Remove the initial owner provisioning variables after successful initialization. Retain APP_KEY and database configuration.
+
+### Deploying updates
+
+1. Review changes and run appropriate checks.
+2. Commit and push the intended changes to main.
+3. In Render, select **Manual Deploy → Deploy latest commit**.
+4. Wait for a successful deployment and verify the changed public pages.
+
+Back up the database before schema changes and preserve the same production encryption key. Supporting procedures are in [the hosting guide](deployment/FREE_HOSTING.md) and [deployment documentation](documentation/DEPLOYMENT_GUIDE.md). Some supporting documents describe earlier project stages. Refer to this README and the hosted verification notes for current completion status.
+
+## Project structure
+
+~~~text
+app/
+  Console/Commands/       Owner setup and hosted initialization
+  Http/Controllers/       Public, project and inbox requests
+  Http/Requests/          Validation and authorization
+  Models/                 Database models
+  Policies/               Model access rules
+bootstrap/                Laravel bootstrap
+config/                   Application configuration
+database/                 Migrations, factories and seeds
+deployment/               Container startup and hosting guidance
+documentation/            Architecture, rubric and handoff guides
+evidence/                 Earlier verification screenshots
+public/                   Public assets, CV and entry point
+reports/                  Test results and progress
+resources/
+  css/                    Application and portfolio styling
+  js/components/          Shared UI, forms and project carousel
+  js/pages/               Public and owner pages
+routes/                   Web and settings routes
+tests/                    PHP tests and browser runner
+tools/                    Windows installation helper
+~~~
+
+## Recording and submission
+
+The owner reports completing the coding demonstration and finished-application walkthrough. The video link has not been added to this repository.
+
+The preserved demo/add-project-start branch points to **06d6914** and provides a working project list before Add Project is implemented. The completed application is on main. Older guides may reference the earlier identifier from before the Git author-history update.
+
+To prepare a separate recording checkout from an existing repository
+
+~~~bash
+git clone --no-hardlinks --branch demo/add-project-start . ../recording
+cd ../recording
+git switch -c recording/add-project
+~~~
+
+Follow local setup using a separate environment, key and database. Use a distinct port and session-cookie name. Install that checkout's dependencies and build its frontend. Preserve the demo branch as the starting checkpoint.
+
+The recording demonstrates implementing Add Project, followed by a walkthrough of the public portfolio, protected dashboard, CRUD, validation, uploads and inbox. See [the recording guide](documentation/VIDEO_DEMONSTRATION_GUIDE.md).
+
+Submit the live portfolio, repository and video links, plus a source archive if requested. Grant instructor access to this private repository and confirm video playback and viewing permission before submission.
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Git Bash reports unexpected token & | Use the Git Bash command above. The leading ampersand is PowerShell syntax. |
+| Unsupported Node engine warning | Check node --version and select a compatible Node release. |
+| Missing application key | On first setup, copy the environment example and generate the key before building. |
+| Vite manifest missing | Install frontend dependencies, run the production build and refresh. |
+| Windows bootstrap/cache permission error | Use ./tools/Install-PHP.ps1 instead of composer install. With prepared tools, pass -ComposerPhar ../.tools/composer.phar. |
+| PHP temporary-file/upload error | Verify the PHP temporary directory exists and is writable. |
+| Practice form returns 403 | Check ProjectPolicy::create(), owner status and the Form Request authorize method. |
+| A project is absent publicly | Check its published state in management. |
+| Recovery email does not arrive | Configure an outbound provider. The hosted array mailer does not send mail. |
+| Hosted site is slow after inactivity | Allow the free instance to wake and retry. |
+| Practice copies interfere with sign-in | Give copies distinct session-cookie names and databases. Use separate browser profiles when needed. |
+
+## Supporting documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Requirements traceability](documentation/REQUIREMENTS_TRACEABILITY.md) | Instructor requirements mapped to implementation and evidence |
+| [Project blueprint](documentation/PROJECT_BLUEPRINT.md) | Architecture and source provenance |
+| [Database schema](documentation/DATABASE_SCHEMA.md) | Data model |
+| [Design system](documentation/DESIGN_SYSTEM.md) | Original interface decisions |
+| [Test report](reports/TEST_REPORT.md) | Automated, browser and hosted verification |
+| [Technical handoff](documentation/TECHNICAL_HANDOFF.md) | Operational and delivery guidance |
+| [Progress log](reports/PROGRESS.md) | Milestones and pending checks |
+
+The application targets a single owner and a small portfolio. Hosted email delivery requires additional configuration. Browser evidence primarily covers local Edge. Recent mobile changes have narrower verification than the original full browser run. Historical screenshots and reports can show earlier layouts. Final video playback, instructor access and submission receipt have not been independently reviewed.
