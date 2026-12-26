@@ -362,11 +362,12 @@ footer a:hover {
         padding: 42px 0 52px;
     }
     .portrait {
-        width: clamp(145px, 42vw, 225px);
+        width: clamp(180px, 55vw, 300px);
+        align-self: center;
         border-radius: 17px;
     }
     .hero h1 {
-        font-size: 12.6vw;
+        font-size: clamp(40px, 10.5vw, 72px);
         margin: 13px 0 18px;
     }
     .hero-text {

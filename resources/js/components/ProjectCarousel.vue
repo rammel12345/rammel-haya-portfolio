@@ -13,6 +13,23 @@ const dragOffset = ref(0);
 const dragging = ref(false);
 let pointerStart: { id: number; x: number; y: number } | null = null;
 let suppressClick = false;
+let touchStart: { x: number; y: number } | null = null;
+
+function startTouch(event: TouchEvent) {
+    if (event.touches.length !== 1) return;
+    suppressClick = false;
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+}
+
+function finishTouch(event: TouchEvent) {
+    if (!touchStart || !event.changedTouches.length) return;
+    const horizontal = event.changedTouches[0].clientX - touchStart.x;
+    const vertical = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(horizontal) < 40 || Math.abs(horizontal) <= Math.abs(vertical)) return;
+    suppressClick = true;
+    select(index.value + (horizontal < 0 ? 1 : -1));
+}
 
 watch(() => props.projects, () => {
     index.value = Math.min(index.value, Math.max(0, props.projects.length - 1));
@@ -32,6 +49,7 @@ function onKey(event: KeyboardEvent) {
 }
 
 function startDrag(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
     if (!event.isPrimary || event.button !== 0 || props.projects.length < 2) return;
     suppressClick = false;
     pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -84,7 +102,7 @@ function guardClick(event: MouseEvent) {
                 <button type="button" aria-label="Next project" aria-controls="project-slide" @click="select(index + 1)"><ArrowRight :size="22" /></button>
             </div>
         </div>
-        <div v-if="current" class="carousel-window" :class="{ dragging }" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @lostpointercapture="cancelDrag" @click.capture="guardClick" @dragstart.prevent>
+        <div v-if="current" class="carousel-window" :class="{ dragging }" @touchstart.passive="startTouch" @touchend.passive="finishTouch" @touchcancel="touchStart = null" @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="cancelDrag" @lostpointercapture="cancelDrag" @click.capture="guardClick" @dragstart.prevent>
             <Transition :name="'project-' + direction" mode="out-in">
                 <article id="project-slide" :key="current.id" class="project-slide" :style="dragging ? { transform: `translateX(${dragOffset}px)` } : undefined" role="group" aria-roledescription="slide" :aria-label="`${index + 1} of ${projects.length}`">
                     <Link :href="'/projects/' + current.slug" class="carousel-image" :aria-label="'View ' + current.title"><ProjectCover :project="current" /></Link>
